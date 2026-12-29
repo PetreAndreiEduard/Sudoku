@@ -57,6 +57,7 @@
     <ClCompile Include="..\external\googletest\googlemock\src\gmock_main.cc">
       <Filter>GoogleTest</Filter>
     </ClCompile>
+    <ClCompile Include="RemovalStrategyTests.cpp" />
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="mocks\MockPuzzleGenerator.h">

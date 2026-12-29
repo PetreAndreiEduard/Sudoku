@@ -10,9 +10,14 @@
 namespace sudoku
 {
 
+/** @brief Implementation of IGame: keeps the puzzle, the solution and the played board. */
 class Game : public IGame
 {
-public:
+  public:
+    /**
+     * @brief Creates a game from a puzzle supplied by the generator.
+     * @throws std::invalid_argument if the puzzle has no solution.
+     */
     Game(EDifficulty difficulty, IPuzzleGenerator& puzzleGenerator);
 
     void AddListener(IGameListener* listener) override;
@@ -31,13 +36,12 @@ public:
     std::size_t GetMistakeCount() const override;
     EGameState GetState() const override;
 
-private:
+  private:
     bool CanEnterValue(std::size_t row, std::size_t column, int value) const;
     void UpdateState(std::size_t row, std::size_t column);
     void EndGame(EGameState state);
 
-    template <typename Notification>
-    void NotifyListeners(Notification notify) const
+    template <typename Notification> void NotifyListeners(Notification notify) const
     {
         const std::vector<IGameListener*> listenersToNotify = m_listeners;
         for (IGameListener* listener : listenersToNotify)

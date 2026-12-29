@@ -5,9 +5,10 @@
 namespace sudoku
 {
 
+/** @brief Implementation of IMenu; owns the active game. */
 class Menu : public IMenu
 {
-public:
+  public:
     void SelectDifficulty(EDifficulty difficulty) override;
     std::optional<EDifficulty> GetSelectedDifficulty() const override;
     bool IsPlayUnlocked() const override;
@@ -18,7 +19,7 @@ public:
 
     IGame* GetGame() const override;
 
-private:
+  private:
     std::optional<EDifficulty> m_selectedDifficulty;
     EScreen m_currentScreen = EScreen::MainMenu;
     std::unique_ptr<IGame> m_game;

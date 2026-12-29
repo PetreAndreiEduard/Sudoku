@@ -29,7 +29,7 @@ std::size_t GetCellIndex(std::size_t row, std::size_t column)
     }
     return row * kBoardSize + column;
 }
-}
+} // namespace
 
 std::unique_ptr<IGame> IGame::Produce(EDifficulty difficulty)
 {
@@ -81,8 +81,7 @@ ECellState Game::GetCellState(std::size_t row, std::size_t column) const
     {
         return ECellState::Empty;
     }
-    return m_board.GetValue(row, column) == m_solution.GetValue(row, column) ? ECellState::Correct
-                                                                             : ECellState::Wrong;
+    return m_board.GetValue(row, column) == m_solution.GetValue(row, column) ? ECellState::Correct : ECellState::Wrong;
 }
 
 void Game::SelectCell(std::size_t row, std::size_t column)
@@ -114,18 +113,7 @@ void Game::EnterValue(int value)
 
 bool Game::IsValueCompleted(int value) const
 {
-    std::size_t correctCount = 0;
-    for (std::size_t row = 0; row < kBoardSize; ++row)
-    {
-        for (std::size_t column = 0; column < kBoardSize; ++column)
-        {
-            if (m_board.GetValue(row, column) == value && m_solution.GetValue(row, column) == value)
-            {
-                ++correctCount;
-            }
-        }
-    }
-    return correctCount == kBoardSize;
+    return m_board.CountMatching(m_solution, value) == kBoardSize;
 }
 
 std::size_t Game::GetMistakeCount() const

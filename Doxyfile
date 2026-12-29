@@ -1,0 +1,9 @@
+PROJECT_NAME           = "Sudoku"
+OUTPUT_DIRECTORY       = doxygen-output
+INPUT                  = README.md SudokuLogic SudokuGUI SudokuTests
+USE_MDFILE_AS_MAINPAGE = README.md
+RECURSIVE              = YES
+EXCLUDE_PATTERNS       = */build/* */out/* */_deps/* */vcpkg_installed/* */doxygen-output/*
+GENERATE_HTML          = YES
+GENERATE_LATEX         = NO
+WARN_IF_UNDOCUMENTED   = YES

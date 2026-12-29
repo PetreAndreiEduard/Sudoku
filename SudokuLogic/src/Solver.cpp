@@ -6,39 +6,32 @@
 namespace sudoku
 {
 
-Solver::Solver(unsigned seed) : m_random(std::mt19937(seed))
+namespace
 {
+constexpr std::size_t kUniquenessSearchLimit = 2;
 }
+
+Solver::Solver(unsigned seed) : m_random(std::mt19937(seed)) {}
 
 bool Solver::FillBoard(Board& board)
 {
     std::size_t solutionCount = 0;
-    return !HasConflicts(board) && Search(board, 1, solutionCount);
+    return !board.HasConflicts() && Search(board, 1, solutionCount);
 }
 
 std::size_t Solver::CountSolutions(Board board, std::size_t limit)
 {
     std::size_t solutionCount = 0;
-    if (!HasConflicts(board))
+    if (!board.HasConflicts())
     {
         Search(board, limit, solutionCount);
     }
     return solutionCount;
 }
 
-bool Solver::HasConflicts(const Board& board) const
+bool Solver::HasOneSolution(const Board& board)
 {
-    for (std::size_t cellIndex = 0; cellIndex < kCellCount; ++cellIndex)
-    {
-        const std::size_t row = GetCellRow(cellIndex);
-        const std::size_t column = GetCellColumn(cellIndex);
-
-        if (!board.IsEmpty(row, column) && !board.CanPlace(row, column, board.GetValue(row, column)))
-        {
-            return true;
-        }
-    }
-    return false;
+    return CountSolutions(board, kUniquenessSearchLimit) == 1;
 }
 
 bool Solver::Search(Board& board, std::size_t limit, std::size_t& solutionCount)

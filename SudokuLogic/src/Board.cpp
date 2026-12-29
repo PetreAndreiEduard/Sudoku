@@ -50,7 +50,8 @@ bool Board::CanPlace(std::size_t row, std::size_t column, int value) const
         const std::size_t boxRow = firstBoxRow + index / kBoxSize;
         const std::size_t boxColumn = firstBoxColumn + index % kBoxSize;
 
-        if (IsOtherCellHolding(row, index, row, column, value) || IsOtherCellHolding(index, column, row, column, value) ||
+        if (IsOtherCellHolding(row, index, row, column, value) ||
+            IsOtherCellHolding(index, column, row, column, value) ||
             IsOtherCellHolding(boxRow, boxColumn, row, column, value))
         {
             return false;
@@ -58,6 +59,37 @@ bool Board::CanPlace(std::size_t row, std::size_t column, int value) const
     }
 
     return true;
+}
+
+bool Board::HasConflicts() const
+{
+    for (std::size_t cellIndex = 0; cellIndex < kCellCount; ++cellIndex)
+    {
+        const std::size_t row = GetCellRow(cellIndex);
+        const std::size_t column = GetCellColumn(cellIndex);
+
+        if (!IsEmpty(row, column) && !CanPlace(row, column, GetValue(row, column)))
+        {
+            return true;
+        }
+    }
+    return false;
+}
+
+std::size_t Board::CountMatching(const Board& other, int value) const
+{
+    std::size_t count = 0;
+    for (std::size_t cellIndex = 0; cellIndex < kCellCount; ++cellIndex)
+    {
+        const std::size_t row = GetCellRow(cellIndex);
+        const std::size_t column = GetCellColumn(cellIndex);
+
+        if (GetValue(row, column) == value && other.GetValue(row, column) == value)
+        {
+            ++count;
+        }
+    }
+    return count;
 }
 
 bool Board::IsOtherCellHolding(std::size_t otherRow, std::size_t otherColumn, std::size_t row, std::size_t column,

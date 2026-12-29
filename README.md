@@ -12,7 +12,7 @@ A Sudoku game written in C++20 with SFML 3.
 6. **Back to Menu** returns to the main menu. **Exit** or **Esc** closes the game.
 
 ## Design
-
+- **Strategy:** `PuzzleGenerator` picks an `IRemovalStrategy` by difficulty: symmetric for Easy and Medium, random for Hard and Expert.
 - **SudokuLogic** holds all the game rules and exposes only interfaces and enums: `IMenu`, `IGame`, `IGameListener`, `EDifficulty`, `EScreen`, `ECellState`, `EGameState`.
 - **SudokuGUI** draws the game and forwards clicks and keys to the logic. It keeps no game state and reads everything from `IMenu` and `IGame`.
 - **SudokuTests** tests the logic with GoogleTest and GoogleMock.

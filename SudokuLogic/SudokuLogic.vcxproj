@@ -19,7 +19,7 @@
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.Default.props" />
   <PropertyGroup Label="Configuration">
     <ConfigurationType>StaticLibrary</ConfigurationType>
-    <PlatformToolset>v143</PlatformToolset>
+    <PlatformToolset>v145</PlatformToolset>
     <CharacterSet>Unicode</CharacterSet>
     <UseDebugLibraries Condition="'$(Configuration)'=='Debug'">true</UseDebugLibraries>
     <UseDebugLibraries Condition="'$(Configuration)'=='Release'">false</UseDebugLibraries>
@@ -33,24 +33,29 @@
     <ClInclude Include="include\SudokuLogic\EScreen.h" />
     <ClInclude Include="include\SudokuLogic\IMenu.h" />
     <ClInclude Include="include\SudokuLogic\IGameListener.h" />
+    <ClInclude Include="src\IRemovalStrategy.h" />
     <ClInclude Include="src\Menu.h" />
     <ClInclude Include="include\SudokuLogic\BoardConstants.h" />
     <ClInclude Include="include\SudokuLogic\IGame.h" />
     <ClInclude Include="src\Board.h" />
     <ClInclude Include="src\Game.h" />
+    <ClInclude Include="src\RandomRemovalStrategy.h" />
     <ClInclude Include="src\Solver.h" />
     <ClInclude Include="src\IPuzzleGenerator.h" />
     <ClInclude Include="src\PuzzleGenerator.h" />
     <ClInclude Include="include\SudokuLogic\ECellState.h" />
     <ClInclude Include="include\SudokuLogic\EGameState.h" />
+    <ClInclude Include="src\SymmetricRemovalStrategy.h" />
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="src\EDifficulty.cpp" />
     <ClCompile Include="src\Menu.cpp" />
     <ClCompile Include="src\Board.cpp" />
     <ClCompile Include="src\Game.cpp" />
+    <ClCompile Include="src\RandomRemovalStrategy.cpp" />
     <ClCompile Include="src\Solver.cpp" />
     <ClCompile Include="src\PuzzleGenerator.cpp" />
+    <ClCompile Include="src\SymmetricRemovalStrategy.cpp" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
 </Project>

@@ -6,11 +6,13 @@
 namespace sudoku
 {
 
+/** @brief Source of puzzles; replaced by a mock in tests. */
 class IPuzzleGenerator
 {
-public:
+  public:
     virtual ~IPuzzleGenerator() = default;
 
+    /** @brief Returns a new puzzle of the given difficulty. */
     virtual Board Generate(EDifficulty difficulty) = 0;
 };
 
